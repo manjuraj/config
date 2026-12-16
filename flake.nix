@@ -114,8 +114,8 @@
           # To bump: update `channel`, set `sha256` to `pkgs.lib.fakeHash`,
           # run `nix develop`, paste the real hash nix prints.
           rustManifest = {
-            channel = "1.100.0";
-            sha256 = "sha256-MFHoWVcPZKjFrLnQnodCXbUsfZcofGfo9tV9fTTvklg=";
+            channel = "1.100.1";
+            sha256 = "sha256-W3A3rtdDaQW5yOvFr5JVTfngRUCKKUqPCPIW/3aH0nM=";
           };
           crossTargets = [
             "aarch64-unknown-linux-gnu"

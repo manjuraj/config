@@ -145,8 +145,14 @@
 
           mkRustShell = attrs: pkgs.mkShell (attrs // {
             RUSTC_WRAPPER = "sccache";
-            # sccache cannot reuse incremental rustc builds.
-            CARGO_INCREMENTAL = "0";
+            CARGO_INCREMENTAL = "1";
+            SCCACHE_ALLOW_INCREMENTAL = "1";
+            shellHook = ''
+              if [ -n "''${CI:-}" ]; then
+                export CARGO_INCREMENTAL=0
+                unset SCCACHE_ALLOW_INCREMENTAL
+              fi
+            '' + (attrs.shellHook or "");
           });
 
           rustPkgs = [

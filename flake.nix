@@ -143,6 +143,12 @@
             cargo-sweep asciinema-agg sccache
           ];
 
+          mkRustShell = attrs: pkgs.mkShell (attrs // {
+            RUSTC_WRAPPER = "sccache";
+            # sccache cannot reuse incremental rustc builds.
+            CARGO_INCREMENTAL = "0";
+          });
+
           rustPkgs = [
             rustToolchain pkgs.fenix.rust-analyzer pkgs.lld
             (pkgs.evcxr.override {
@@ -197,7 +203,7 @@
 
         in {
           # Full (default)
-          default = pkgs.mkShell {
+          default = mkRustShell {
             packages = allPkgs;
             shellHook = uvZshHook;
           };
@@ -208,20 +214,20 @@
             shellHook = uvZshHook;
           };
 
-          python-rust = pkgs.mkShell {
+          python-rust = mkRustShell {
             packages = baseTools ++ buildTools ++ pythonPkgs ++ rustPkgs;
             shellHook = uvZshHook;
             RUST_SRC_PATH = rustSrcPath;
           };
 
-          rust = pkgs.mkShell {
+          rust = mkRustShell {
             packages = baseTools ++ buildTools ++ docsPkgs ++ rustPkgs;
             shellHook = zshHook;
             RUST_SRC_PATH = rustSrcPath;
           };
 
           # Nightly — for unstable rustfmt options and features, not cross-compilation
-          rust-nightly = pkgs.mkShell {
+          rust-nightly = mkRustShell {
             packages = baseTools ++ buildTools
               ++ [
                 nightlyToolchain pkgs.fenix.rust-analyzer
@@ -250,14 +256,14 @@
             shellHook = zshHook;
           };
 
-          rust-typescript = pkgs.mkShell {
+          rust-typescript = mkRustShell {
             packages = baseTools ++ buildTools ++ services ++ rustPkgs
               ++ nodePkgs ++ runtimeTools;
             shellHook = zshHook;
             RUST_SRC_PATH = rustSrcPath;
           };
 
-          rust-typescript-python = pkgs.mkShell {
+          rust-typescript-python = mkRustShell {
             packages = baseTools ++ buildTools ++ services ++ pythonPkgs
               ++ rustPkgs ++ nodePkgs ++ runtimeTools;
             shellHook = uvZshHook;

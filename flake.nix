@@ -139,7 +139,7 @@
           nightlySrcPath = "${pkgs.fenix.complete.rust-src}/lib/rustlib/src/rust/library";
 
           cargoTools = with pkgs; [
-            cargo-nextest cargo-watch cargo-expand cargo-audit cargo-zigbuild
+            cargo-nextest cargo-watch cargo-expand cargo-audit cargo-deny cargo-zigbuild
             cargo-sweep asciinema-agg sccache
           ];
 

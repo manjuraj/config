@@ -2,7 +2,7 @@
 HISTFILE=${HISTFILE:-$HOME/.zsh_history}
 HISTSIZE=200000
 SAVEHIST=200000
-setopt share_history inc_append_history hist_ignore_all_dups \
+setopt share_history hist_ignore_all_dups \
        hist_expire_dups_first hist_ignore_space hist_verify
 
 # options

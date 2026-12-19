@@ -1,34 +1,23 @@
-# ~/.zprofile — login shell only (PATH, env vars)
-# Runs once per login session, not on every subshell.
+# Login environment for macOS and Linux.
 
-# nix (survives macOS updates that wipe /etc/zshrc)
+# Load Nix even if the system login files have changed.
 [[ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]] && \
   . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 
-# homebrew
-eval "$(/opt/homebrew/bin/brew shellenv)" 2>/dev/null || true
+# Homebrew and its Node and Python commands.
+if [[ $OSTYPE == darwin* ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)" 2>/dev/null || true
+  export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
+  export PATH="/opt/homebrew/opt/python@3.14/libexec/bin:$PATH"
+fi
 
-# node (via homebrew)
-export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
-
-# python (unversioned symlinks: python, pip, etc.)
-export PATH="/opt/homebrew/opt/python@3.14/libexec/bin:$PATH"
-
-# cargo
+# User tools and editor defaults.
 export PATH="$HOME/.cargo/bin:$PATH"
-
-# editor
 export EDITOR="vim"
 export VISUAL="$EDITOR"
-
-# fzf
-export FZF_DEFAULT_COMMAND='rg --files --hidden -g "!.git/*" -I'
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_CTRL_T_OPTS='--preview "bat --style=numbers --line-range=:200 --color=always {} 2>/dev/null || head -n 200 {}"'
-
-# uv and other ~/.local/bin tools
 [[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
 
-# Added by OrbStack: command-line tools and integration
-# This won't be added again if you remove it.
-source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+# OrbStack command-line tools and shell integration.
+if [[ $OSTYPE == darwin* && -f ~/.orbstack/shell/init.zsh ]]; then
+  source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+fi

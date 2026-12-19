@@ -31,6 +31,16 @@ For non-interactive commands, execute from the repository root with
 For commands the user runs in an interactive shell where direnv is already
 loaded, show `<command>` directly.
 
+## Temporary Files
+
+Use a unique directory under `${TMPDIR:-/tmp}` for scratch files, raw logs and
+temporary run artifacts. Create it with `mktemp -d` or the language's temporary
+directory API. Keep these files out of the checkout, including ignored folders
+such as `.local/`.
+
+Clean up your temporary files on success, failure or cancellation. Preserve
+requested deliverables and any evidence the user asks to keep.
+
 ## Git Commit Guidelines
 
 Refer to `$HOME/Development/Mad-Labs/agent-references/GIT-COMMIT.md` when writing

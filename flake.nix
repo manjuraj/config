@@ -94,7 +94,7 @@
 
           ciTools = with pkgs; [ actionlint shellcheck yamllint ];
 
-          infraTools = with pkgs; [ opentofu ];
+          infraTools = with pkgs; [ opentofu kubernetes-helm ];
 
           baseTools = minimal ++ cloudTools ++ ciTools ++ infraTools
             ++ [ pkgs.pandoc ];

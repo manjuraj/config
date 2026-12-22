@@ -239,6 +239,15 @@ codex --version
 claude --version
 ```
 
+Link both CLIs to the same instructions in the shared config, as on the Mac.
+Review any existing file at either destination before replacing it.
+
+```bash
+mkdir -p "$HOME/.codex" "$HOME/.claude"
+ln -sT "$HOME/Development/config/AGENTS.md" "$HOME/.codex/AGENTS.md"
+ln -sT "$HOME/Development/config/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+```
+
 Sign in to one CLI at a time on Linux and finish each login on the Mac.
 
 ```bash

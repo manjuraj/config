@@ -75,13 +75,14 @@ done
 chsh -s "$(command -v zsh)"
 ```
 
-Reconnect over SSH. Use the same config commit as the reference machine,
-install Delta for the shared Git pager, and test the Rust shell.
+Reconnect over SSH and use the same config commit as the reference machine.
+Install Delta for the Git pager and fzf for Ctrl+R history search.
 [Nix installation guide](https://nix.dev/install-nix.html)
 
 ```bash
 git -C "$HOME/Development/config" rev-parse HEAD
-nix profile add --inputs-from "$HOME/Development/config" nixpkgs#delta
+nix profile add --inputs-from "$HOME/Development/config" nixpkgs#delta nixpkgs#fzf
+ln -sT "$HOME/Development/config/fzf.zsh" "$HOME/.fzf.zsh"
 nix develop "$HOME/Development/config#rust" -c rustc --version
 ```
 

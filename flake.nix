@@ -188,21 +188,27 @@
             fi
           '';
 
+          pythonVersion = pkgs.lib.trim (builtins.readFile ./.python-version);
           uvHook = ''
+            UV_PY_VER="$(cat .python-version 2>/dev/null || echo ${pkgs.lib.escapeShellArg pythonVersion})"
             if [ -f "pyproject.toml" ] || [ -f ".python-version" ]; then
-              UV_PY_VER="$(cat .python-version 2>/dev/null || echo 3.14)"
               if ! uv python find "$UV_PY_VER" >/dev/null 2>&1; then
                 uv python install "$UV_PY_VER" >/dev/null || true
               fi
               if [ ! -d ".venv" ]; then
                 uv venv --python "$UV_PY_VER" --seed .venv >/dev/null || true
               fi
+            fi
+            if [ -f .venv/pyvenv.cfg ]; then
               export VIRTUAL_ENV="$(pwd)/.venv"
               export PATH="$VIRTUAL_ENV/bin:$PATH"
               export PIP_DISABLE_PIP_VERSION_CHECK=1
               export PYTHONNOUSERSITE=1
               hash -r
+            elif python_bin="$(uv python find --system --managed-python "$UV_PY_VER" 2>/dev/null)"; then
+              export PATH="''${python_bin%/*}:$PATH"
             fi
+            unset python_bin UV_PY_VER
           '';
 
           uvZshHook = uvHook + zshHook;

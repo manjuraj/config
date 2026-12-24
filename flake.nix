@@ -156,7 +156,7 @@
           });
 
           rustPkgs = [
-            rustToolchain pkgs.fenix.rust-analyzer pkgs.lld
+            rustToolchain pkgs.fenix.rust-analyzer pkgs.lld pkgs.tokei
             (pkgs.evcxr.override {
               cargo = rustToolchain;
               rustc = rustToolchain;

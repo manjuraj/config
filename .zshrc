@@ -51,6 +51,7 @@ alias lla='ls -lha'
 alias lsd='ls -d */'
 alias c='printf "\e[H\e[2J\e[3J"'
 alias grep='grep --color=auto'
+alias cpr='rsync -ah --progress'
 
 # Tool maintenance.
 nix-cleanup() {

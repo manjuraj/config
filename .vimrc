@@ -61,6 +61,7 @@ Plug 'preservim/tagbar', { 'on': 'TagbarToggle' }
   let g:tagbar_sort = 0
   nnoremap <Leader>m :TagbarToggle<CR>
 Plug 'ludovicchabant/vim-gutentags'
+  let g:gutentags_enabled = executable('ctags')
   let g:gutentags_ctags_tagfile = '.git/tags'
   let g:gutentags_ctags_exclude = ['.git', 'target', 'node_modules', '__pycache__']
 
@@ -148,11 +149,6 @@ set timeoutlen=2000
 set ttimeoutlen=30
 
 set shortmess=aIT
-
-" When compiled with +clipboard, use "* register as the clipboard; unnamed
-" option configures register "" to be the same as the "* register, while
-" autoselect option configures visually selected text to "* register.
-set clipboard+=unnamed,autoselect
 
 "set lazyredraw
 

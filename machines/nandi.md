@@ -93,16 +93,22 @@ chsh -s "$(command -v zsh)"
 
 Reconnect over SSH. Compare the config commit with the output of the same Git
 command on the reference machine. Use the same published commit on both.
-Install Delta for the Git pager and fzf for Ctrl+R history search.
+Install Delta for the Git pager, fzf for Ctrl+R history search, and Universal
+Ctags for Vim's Gutentags plugin.
 
 ```bash
 git -C "$HOME/Development/config" rev-parse HEAD
-nix profile add --inputs-from "$HOME/Development/config" nixpkgs#delta nixpkgs#fzf
+nix profile add --inputs-from "$HOME/Development/config" \
+  nixpkgs#delta nixpkgs#fzf nixpkgs#universal-ctags
 ln -sT "$HOME/Development/config/fzf.zsh" "$HOME/.fzf.zsh"
 nix develop "$HOME/Development/config#rust" -c rustc --version
 ```
 
 Open a new shell and run `bindkey '^R'`. It should show `fzf-history-widget`.
+
+Run `ctags --version` and open a new file in Vim from a Git checkout to
+verify Gutentags. Plain `y` and `p` use Vim's own registers. Over SSH, paste
+from the local clipboard using your terminal's paste shortcut in Insert mode.
 
 ## 4. Create development workspaces
 
@@ -150,9 +156,10 @@ dockerd-rootless-setuptool.sh install
 sudo loginctl enable-linger "$USER"
 ```
 
-Keep `kernel.apparmor_restrict_unprivileged_userns` at Ubuntu's default of `1`,
-including after reboot. Skip the temporary override
-`sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`.
+Use Ubuntu's default of `1` for `kernel.apparmor_restrict_unprivileged_userns`
+on fresh installs. For a temporary test on Nandi, run
+`sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`. This resets
+on reboot. Revisit which tool needs the override before making it persistent.
 [Docker's Ubuntu AppArmor guidance](https://docs.docker.com/engine/security/rootless/troubleshoot/#distribution-specific-hint)
 
 Run Docker and Compose from the Linux shell over SSH. Verify that the context

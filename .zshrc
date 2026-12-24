@@ -31,6 +31,7 @@ case $OSTYPE in
     hash -d notes="$HOME/manjunath.br@gmail.com - Google Drive/My Drive/notes"
     ;;
   linux*)
+    hash -d n="$HOME/Development/Mad-Labs"
     hash -d n1="$HOME/Development/Mad-Labs/n1"
     hash -d n2="$HOME/Development/Mad-Labs/n2"
     hash -d n3="$HOME/Development/Mad-Labs/n3"

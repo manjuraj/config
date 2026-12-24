@@ -190,6 +190,8 @@
 
           pythonVersion = pkgs.lib.trim (builtins.readFile ./.python-version);
           uvHook = ''
+            # Keep Nix tools' Python packages and build settings out of uv environments.
+            unset PYTHONPATH _PYTHON_HOST_PLATFORM _PYTHON_SYSCONFIGDATA_NAME
             UV_PY_VER="$(cat .python-version 2>/dev/null || echo ${pkgs.lib.escapeShellArg pythonVersion})"
             if [ -f "pyproject.toml" ] || [ -f ".python-version" ]; then
               if ! uv python find "$UV_PY_VER" >/dev/null 2>&1; then

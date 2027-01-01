@@ -140,7 +140,7 @@
 
           cargoTools = with pkgs; [
             cargo-nextest cargo-watch cargo-expand cargo-audit cargo-deny cargo-zigbuild
-            cargo-sweep asciinema-agg sccache
+            cargo-sweep cargo-insta asciinema-agg sccache
           ];
 
           mkRustShell = attrs: pkgs.mkShell (attrs // {
